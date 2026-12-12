@@ -36,9 +36,9 @@ const authSlice = createSlice({
     },
     reducers:{
         logout: (state)=>{
-            state.user = null,
-            state.token = null,
-            state.error = null 
+            state.user = null
+            state.token = null
+            state.error = null
 
             localStorage.removeItem("token")
         },
@@ -47,14 +47,13 @@ const authSlice = createSlice({
     },
 
     extraReducers: (builder)=>{
-            builder.addCase(registerUser.pending, (store)=>{
-                state.loading = true,
+            builder.addCase(registerUser.pending, (state)=>{
+                state.loading = true
                 state.error = null
             }).addCase(registerUser.fulfilled , (state, action) =>{
                 state.loading = false
                 state.token = action.payload.token
                 state.user = action.payload.user
-                state
             } ).addCase(registerUser.rejected ,(state , action) =>{
                 state.loading = false
                 state.error = action.payload.error
@@ -63,3 +62,5 @@ const authSlice = createSlice({
     
     
 })
+
+export default authSlice
