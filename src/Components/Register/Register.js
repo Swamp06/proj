@@ -6,11 +6,11 @@ import { registerUser } from '../../features/authSlice'
 
 export default function Register() {
     const dispatch = useDispatch()
-    // const navigate = useNavigate()
+    const navigate = useNavigate()
 
-    // const {loading , error} = useSelector((state) =>{
-    //     return state.auth
-    // })
+    const {loading , error} = useSelector((state) =>{
+        return state.auth
+    })
     const [firstname , setFirstName] = useState('')
     const [lastname , setLastName] = useState('')
     const [email , setEmail] = useState('')
@@ -20,7 +20,7 @@ export default function Register() {
     const handleRegister = async ()=>{
         const result = await dispatch(registerUser({firstname, lastname , email , password , avatar}))
         if (registerUser.fulfilled.match(result)) {
-            // navigate("/")
+            navigate("/home")
         }
     }
 
@@ -37,7 +37,8 @@ export default function Register() {
         <input placeholder='Пароль' value={password} onChange={(e) => setPassword(e.target.value)} />
         <label>Аватар</label>
         <input placeholder='Аватар' value={avatar} onChange={(e) => setAvatar(e.target.value)} />
-        <button onClick={() => handleRegister()}>Зарегистрироваться</button>
+        {error && <p>{error}</p>}
+        <button disabled={loading} onClick={() => handleRegister()}>{loading ? "Загрузка..." : "Зарегистрироваться"}</button>
     </div>
   )
 }

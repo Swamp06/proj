@@ -4,7 +4,7 @@ import authSlice, { registerUser } from "../features/authSlice";
 
 export const store = configureStore({
     reducer:{
-        auth: authSlice
-         
+        auth: authSlice.reducer
+
     }
 })

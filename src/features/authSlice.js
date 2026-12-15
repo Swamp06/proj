@@ -1,6 +1,6 @@
 import { createSlice , createAsyncThunk, isRejectedWithValue } from "@reduxjs/toolkit"
 
-const API_URL = "http:://localhost:8000/api/user"
+const API_URL = "http://localhost:8000/api/user"
 
 export const registerUser = createAsyncThunk('auth/register' , 
     async({firstname , lastname , email , password, avatar} , {isRejectedWithValue}) =>{
@@ -16,7 +16,7 @@ export const registerUser = createAsyncThunk('auth/register' ,
                 throw new Error(data.message) || "Ошибка при регистрации"
                 
             }
-
+ 
             localStorage.setItem("token" , data.token)
             return data
         } catch (err) {
