@@ -3,7 +3,7 @@ import { createSlice , createAsyncThunk, isRejectedWithValue } from "@reduxjs/to
 const API_URL = "http://localhost:8000/api/user"
 
 export const registerUser = createAsyncThunk('auth/register' , 
-    async({firstname , lastname , email , password, avatar} , {isRejectedWithValue}) =>{
+    async({firstname , lastname , email , password, avatar} , {rejectWithValue}) =>{
         try {
             const response = await fetch(`${API_URL}/register` , {
                 method: "POST",
@@ -20,10 +20,45 @@ export const registerUser = createAsyncThunk('auth/register' ,
             localStorage.setItem("token" , data.token)
             return data
         } catch (err) {
-            isRejectedWithValue(err.message)
+            return rejectWithValue(err.message)
         }
     }
 )
+
+
+export const loginUser = createAsyncThunk("auth/login" , 
+    async({email , password} , {rejectWithValue})=>{
+        
+        try {
+            const response = await fetch (`${API_URL}/login`,{
+            method:"POST",
+            headers: {"Content-Type": "application/json"},
+            body:JSON.stringify({email , password})
+            })
+            const data = await response.json()
+            if (!response.ok) {
+                throw new Error(data.message || "Ошибка входа")
+
+            }
+            localStorage.setItem("token", data.token)
+            return data
+        } catch (error) {
+            return rejectWithValue(error.message)
+        }
+    }
+)
+
+
+export const fetchProfile = createAsyncThunk("auth/profile", 
+    async(_ , {getState , rejectWithValue})=>{
+        try {
+            const token = getState().auth.token
+        } catch (error) {
+            
+        }
+    }
+)
+
 
 
 const authSlice = createSlice({
