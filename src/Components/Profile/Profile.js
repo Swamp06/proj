@@ -12,7 +12,7 @@ export default function Profile() {
         })
     
     useEffect(()=>{
-        if (token && user) {
+        if (token && !user) {
             dispatch(fetchProfile())
         }
     } , [token , user , dispatch])
