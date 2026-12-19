@@ -1,4 +1,4 @@
-import { createSlice , createAsyncThunk, isRejectedWithValue } from "@reduxjs/toolkit"
+import { createSlice , createAsyncThunk, isRejectedWithValue, Tuple } from "@reduxjs/toolkit"
 
 const API_URL = "http://localhost:8000/api/user"
 
@@ -53,6 +53,17 @@ export const fetchProfile = createAsyncThunk("auth/profile",
     async(_ , {getState , rejectWithValue})=>{
         try {
             const token = getState().auth.token
+            if (!token) {
+                return rejectWithValue("Нет токена")
+            }
+            const response = await fetch(`${API_URL}/me`, {
+                headers: {"Authorization": `Bearer ${token}`},
+            })
+            const data = await response.json()
+            if (!response.ok) {
+                throw new Error(data.message) || "Ошибка при получении профиля"
+            }
+            return data
         } catch (error) {
             
         }
@@ -89,7 +100,17 @@ const authSlice = createSlice({
                 state.loading = false
                 state.token = action.payload.token
                 state.user = action.payload.user
-            } ).addCase(registerUser.rejected ,(state , action) =>{
+            }).addCase(registerUser.rejected ,(state , action) =>{
+                state.loading = false
+                state.error = action.payload.error
+            }).addCase(fetchProfile.pending , (state , action) =>{
+                state.loading = true
+                state.error = null
+            }).addCase(fetchProfile.fulfilled , (state , action) =>{
+                state.loading = false
+                state.token = action.payload.token
+                state.user = action.payload
+            }).addCase(fetchProfile.rejected , (state , action) =>{
                 state.loading = false
                 state.error = action.payload.error
             })
